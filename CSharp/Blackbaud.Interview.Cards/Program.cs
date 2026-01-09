@@ -12,8 +12,18 @@ public static class Program
         // Create a new deck
         var deck = Deck.NewDeck();
 
-        // TODO: shuffle the deck
         Console.WriteLine("Shuffling...");
+        Console.WriteLine("Enter number of times to shuffle. Default 1.");
+        var shuffleCountInput = Console.ReadLine();
+
+        if (!int.TryParse(shuffleCountInput, out int nShuffleCount))
+        {
+            Console.WriteLine($"Error: '{shuffleCountInput}' is not a valid number. Using default value: 1.");
+            nShuffleCount = 1;
+        }
+        deck.Shuffle(nShuffleCount);
+        Console.WriteLine("Shuffling completed.");
+        Console.WriteLine("Deal all the cards...");
 
         // Deal all the cards
         while (!deck.Empty)
